@@ -1,0 +1,17 @@
+name = "statman"
+defaultTargets = ["Statman","EHKP","Uniform","WeakCL","Orbit"]
+
+[[lean_lib]]
+name = "Statman"
+
+[[lean_lib]]
+name = "EHKP"
+
+[[lean_lib]]
+name = "Uniform"
+
+[[lean_lib]]
+name = "WeakCL"
+
+[[lean_lib]]
+name = "Orbit"

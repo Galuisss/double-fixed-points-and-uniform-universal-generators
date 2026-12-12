@@ -1,0 +1,16 @@
+import Lean
+import Orbit
+import WeakCL
+
+open Lean
+
+/- List safe declarations by their defining module, including private lemmas.
+   leanexport will add their transitive dependencies. -/
+run_cmd do
+  let env ← getEnv
+  let modules := env.header.moduleNames
+  let roots : List Name := [`Statman, `EHKP, `Uniform, `Orbit, `WeakCL]
+  for (name, info) in env.constants.toList do
+    if let some i := env.getModuleIdxFor? name then
+      if roots.any (·.isPrefixOf modules[i.toNat]!) && !info.isUnsafe && !info.isPartial then
+        IO.println name.toString
